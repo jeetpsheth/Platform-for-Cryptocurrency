@@ -1,0 +1,3 @@
+version: v2
+modules:
+  - path: Backend/src/proto

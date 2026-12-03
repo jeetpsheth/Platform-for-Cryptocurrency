@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package price.v1;
+
+message StreamPricesRequest {
+  // Tickers to subscribe to, e.g., ["BTCUSD", "ETHUSD"]
+  repeated string tickers = 1;
+}
+
+message PriceUpdate {
+  string ticker = 1; // e.g., "BTCUSD"
+  string price = 2;  // e.g., "68123.45"
+  int64 timestamp = 3; // UNIX timestamp in milliseconds
+}
+
+service PriceService {
+  // A server-streaming RPC to get live price updates
+  rpc StreamPrices(StreamPricesRequest) returns (stream PriceUpdate);
+}
+

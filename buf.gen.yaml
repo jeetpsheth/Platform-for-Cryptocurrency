@@ -1,0 +1,8 @@
+version: v2
+plugins:
+  - local: protoc-gen-es
+    out: Backend/src/proto
+    opt: target=ts
+  - local: protoc-gen-es
+    out: Frontend/src/proto
+    opt: target=ts
